@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Orçamentos e engenharia de esquadrias de alumínio e vidraçaria.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="EsquadPro">
+  <title>EsquadPro — Orçamentos &amp; Engenharia</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="EsquadPro início">
+      <span class="brand-mark" aria-hidden="true">E</span>
+      <span><strong>EsquadPro</strong><small>ORÇAMENTOS &amp; ENGENHARIA</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="offline-indicator"><i></i> Offline pronto</span>
+      <button class="button button-outline button-small" id="installButton" hidden>Instalar app</button>
+      <button class="avatar" id="openCompany" title="Dados da empresa">V</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">GESTÃO DE ESQUADRIAS</p>
+        <h1>Orçamentos com precisão.</h1>
+        <p class="subtitle">Projete, calcule e envie propostas direto da obra.</p>
+      </div>
+      <div class="heading-date"><span class="status-dot"></span> Seus dados ficam neste dispositivo</div>
+    </section>
+
+    <nav class="tabs" aria-label="Módulos do aplicativo">
+      <button class="tab active" data-tab="builder"><span>＋</span><span>Novo orçamento</span></button>
+      <button class="tab" data-tab="proposal"><span>▤</span><span>Proposta</span></button>
+      <button class="tab" data-tab="settings"><span>⚙</span><span>Preços &amp; ajustes</span></button>
+      <button class="tab" data-tab="history"><span>◷</span><span>Histórico &amp; backup</span></button>
+    </nav>
+
+    <section class="view active" id="builderView">
+      <div class="workspace-grid">
+        <div class="editor-column">
+          <div class="section-title">
+            <div><p class="eyebrow">ETAPA 01 · PROJETO</p><h2>Dados do orçamento</h2></div>
+            <span class="quote-number" id="quoteNumber"></span>
+          </div>
+          <form id="quoteForm" autocomplete="on">
+            <article class="card">
+              <div class="card-heading"><span class="step-number">01</span><div><h3>Cliente e obra</h3><p>Informações para sua proposta comercial</p></div></div>
+              <div class="form-grid">
+                <label class="field span-2">Nome do cliente<input name="client" id="client" placeholder="Ex.: Mariana Costa" required></label>
+                <label class="field">Telefone / WhatsApp<input name="phone" id="phone" inputmode="tel" placeholder="(11) 99999-9999"></label>
+                <label class="field">Endereço da obra<input name="address" id="address" placeholder="Rua, número, cidade"></label>
+                <label class="field">Prazo de entrega <span class="input-suffix"><input name="delivery" id="delivery" type="number" min="1" value="15"><span>dias úteis</span></span></label>
+                <label class="field">Validade da proposta <span class="input-suffix"><input name="validity" id="validity" type="number" min="1" value="10"><span>dias</span></span></label>
+                <label class="field span-2">Condições de pagamento<input name="payment" id="payment" value="50% de entrada + 50% na entrega"></label>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-heading"><span class="step-number">02</span><div><h3>Configure a esquadria</h3><p>Descreva o item para calcular materiais e valores</p></div></div>
+              <div class="form-grid">
+                <label class="field">Ambiente<input id="environment" list="environments" placeholder="Ex.: Sala" value="Sala"><datalist id="environments"><option>Sala</option><option>Quarto</option><option>Cozinha</option><option>Banheiro</option><option>Fachada</option></datalist></label>
+                <label class="field">Tipologia<select id="type"><option value="window2">Janela de correr · 2 folhas</option><option value="window4">Janela de correr · 4 folhas</option><option value="maxim">Janela Maxim-Ar · 1 folha</option><option value="door">Porta de correr · 2 folhas</option><option value="shower">Box frontal · 1 fixa + 1 correr</option><option value="fixed">Vidro fixo / vitrine</option></select></label>
+                <label class="field">Linha / sistema<select id="line"><option value="suprema">Linha Suprema</option><option value="gold">Linha Gold</option><option value="tempered">Temperado Engenharia (padrão Blindex)</option></select></label>
+                <label class="field">Acabamento<select id="finish"><option value="white">Branco eletrostático</option><option value="black">Preto fosco</option><option value="natural">Anodizado natural fosco</option><option value="bronze">Bronze</option><option value="wood">Amadeirado</option></select></label>
+                <label class="field">Largura<input id="width" type="number" inputmode="numeric" min="100" step="1" value="1200"><span class="field-hint">milímetros (mm)</span></label>
+                <label class="field">Altura<input id="height" type="number" inputmode="numeric" min="100" step="1" value="1000"><span class="field-hint">milímetros (mm)</span></label>
+                <label class="field">Quantidade<input id="quantity" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+                <label class="field">Tipo de vidro<select id="glass"><option value="clear8">Temperado 8mm incolor</option><option value="green8">Temperado 8mm verde</option><option value="smoke8">Temperado 8mm fumê</option><option value="clear10">Temperado 10mm incolor</option><option value="laminated">Laminado 8mm (4+4)</option><option value="common4">Comum 4mm</option></select></label>
+              </div>
+              <div class="form-footer"><span class="field-hint">O cálculo é uma estimativa preliminar. Confira medidas e sistema antes da fabricação.</span><button class="button button-primary" type="button" id="addItem">Adicionar item <span>＋</span></button></div>
+            </article>
+          </form>
+
+          <article class="card items-card">
+            <div class="card-heading"><span class="step-number">03</span><div><h3>Itens do orçamento <span class="count-badge" id="itemCount">0</span></h3><p>Revise os itens antes de gerar a proposta</p></div></div>
+            <div id="itemsList" class="items-list"></div>
+            <div class="total-strip"><span>Valor total estimado</span><strong id="grandTotal">R$ 0,00</strong></div>
+          </article>
+
+          <article class="card xray-card" id="xrayCard">
+            <div class="xray-heading"><div><p class="eyebrow">USO INTERNO · EMPRESÁRIO</p><h3>Raio-X de custos</h3></div><button class="button button-quiet button-small" id="modeToggle" type="button">Modo Cliente <span>◉</span></button></div>
+            <div class="xray-content" id="xrayContent"><div id="xrayNumbers" class="cost-grid"></div><p class="xray-note">Estimativas para apoio comercial; valide custos reais, perfil e ferragens conforme o projeto executivo.</p></div>
+          </article>
+
+          <div class="action-row"><button class="button button-outline" id="saveDraft" type="button">Salvar rascunho</button><button class="button button-primary" id="showProposal" type="button">Ver proposta <span>→</span></button></div>
+        </div>
+
+        <aside class="preview-column">
+          <div class="preview-sticky">
+            <div class="section-title preview-title"><div><p class="eyebrow">DESENHO TÉCNICO · SVG</p><h2>Pré-visualização</h2></div><span class="live-pill"><i></i> AO VIVO</span></div>
+            <div class="cad-card"><div class="cad-toolbar"><span>ELEVAÇÃO FRONTAL</span><span>ESCALA ILUSTRATIVA</span></div><div id="cadPreview" class="cad-preview"></div><div class="cad-legend"><span><i class="legend-aluminum"></i> Alumínio</span><span><i class="legend-glass"></i> Vidro</span><span id="cadDimensions">—</span></div></div>
+            <div class="spec-card"><div class="spec-head"><span class="spec-icon">⌖</span><div><strong id="specName">Janela de correr · 2 folhas</strong><small id="specSystem">Linha Suprema</small></div></div><div class="spec-row"><span>Área nominal</span><strong id="specArea">—</strong></div><div class="spec-row"><span>Área de vidro cobrável</span><strong id="specGlassArea">—</strong></div><div class="spec-row"><span>Estimativa unitária</span><strong id="specPrice">—</strong></div></div>
+            <p class="preview-disclaimer">Desenho esquemático. Não substitui detalhamento técnico nem conferência de vão na obra.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view" id="proposalView">
+      <div class="proposal-toolbar no-print"><div><p class="eyebrow">ETAPA 02 · APRESENTAÇÃO</p><h2>Proposta comercial</h2><p class="subtitle">Pronta para compartilhar com seu cliente.</p></div><div class="toolbar-actions"><button class="button button-outline" id="whatsappButton">◉ Enviar no WhatsApp</button><button class="button button-primary" id="printButton">Imprimir / Gerar PDF <span>↗</span></button></div></div>
+      <div id="proposalDocument" class="proposal-document"></div>
+    </section>
+
+    <section class="view" id="settingsView">
+      <div class="section-title"><div><p class="eyebrow">ETAPA 03 · PERSONALIZAÇÃO</p><h2>Preços &amp; configurações</h2><p class="subtitle">Ajuste os valores de referência usados nos cálculos.</p></div><button class="button button-primary" id="saveSettings">Salvar alterações</button></div>
+      <div class="settings-grid">
+        <article class="card"><div class="card-heading"><span class="step-number">01</span><div><h3>Alumínio por acabamento</h3><p>Preço de referência por quilograma</p></div></div><div id="aluminumPrices" class="settings-fields"></div></article>
+        <article class="card"><div class="card-heading"><span class="step-number">02</span><div><h3>Vidros por m²</h3><p>Valores de referência em reais</p></div></div><div id="glassPrices" class="settings-fields"></div></article>
+        <article class="card"><div class="card-heading"><span class="step-number">03</span><div><h3>Custos e margens</h3><p>Parâmetros gerais para estimativa</p></div></div><div class="settings-fields">
+          <label class="field">Perda / retalho (%)<input type="number" id="wasteSetting" min="0" max="100" step="0.5"></label>
+          <label class="field">Mão de obra (% do material)<input type="number" id="laborSetting" min="0" max="100" step="0.5"></label>
+          <label class="field">Margem de lucro (%)<input type="number" id="marginSetting" min="0" max="300" step="1"></label>
+        </div></article>
+        <article class="card"><div class="card-heading"><span class="step-number">04</span><div><h3>Kits por tipologia</h3><p>Ferragens e acessórios médios</p></div></div><div id="kitPrices" class="settings-fields"></div></article>
+        <article class="card settings-company"><div class="card-heading"><span class="step-number">05</span><div><h3>Dados da empresa</h3><p>Exibidos no cabeçalho da proposta</p></div></div><div class="form-grid">
+          <label class="field span-2">Nome da empresa<input id="companyName"></label><label class="field">CNPJ<input id="companyCnpj" placeholder="00.000.000/0000-00"></label><label class="field">Telefone<input id="companyPhone" inputmode="tel"></label><label class="field span-2">Endereço<input id="companyAddress"></label>
+        </div></article>
+      </div>
+      <p class="settings-footnote">Os preços são exemplos ilustrativos para início rápido. Atualize conforme sua região, fornecedor e projeto.</p>
+    </section>
+
+    <section class="view" id="historyView">
+      <div class="section-title"><div><p class="eyebrow">ETAPA 04 · ORGANIZAÇÃO</p><h2>Histórico de orçamentos</h2><p class="subtitle">Seus projetos, salvos neste dispositivo.</p></div><button class="button button-primary" id="newQuote">＋ Novo orçamento</button></div>
+      <div class="history-summary" id="historySummary"></div>
+      <article class="card history-card"><div class="history-head"><div><h3>Orçamentos salvos</h3><p>Edite, duplique ou atualize o status de cada proposta.</p></div><label class="search-box">⌕ <input id="historySearch" placeholder="Buscar cliente..."></label></div><div id="historyList"></div></article>
+      <article class="card backup-card"><div class="backup-copy"><span class="backup-icon">↥</span><div><h3>Seus dados, sempre com você.</h3><p>Exporte um arquivo JSON para guardar preços e histórico. Importe-o em outro dispositivo para restaurar.</p></div></div><div class="backup-actions"><button class="button button-outline" id="exportBackup">Exportar backup (.json)</button><label class="button button-outline file-button">Importar backup (.json)<input id="importBackup" type="file" accept=".json,application/json" hidden></label></div></article>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer class="app-footer"><span>EsquadPro <b>·</b> Engenharia para construir com confiança</span><span>Seus dados são armazenados localmente</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
